@@ -1,0 +1,135 @@
+@font-face{font-family:Manrope;src:url(manrope-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url(manrope-800.woff2) format('woff2');font-weight:700 900;font-display:swap}
+
+:root{color-scheme:light;--kagit:#f6f8f4;--murekkep:#102f29;--govde:#38524a;--cimen:#c7ff78;--ust:60px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kagit);color:var(--murekkep);font:500 1.0625rem/1.6 Manrope,system-ui,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,pre{margin:0}
+h1,h2,h3{font-weight:800;line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.9rem,6.6vw,5.9rem)}
+h2{font-size:clamp(2.2rem,4.6vw,4rem)}
+h3{font-size:1.6rem;letter-spacing:-.025em}
+p{color:var(--govde);max-width:54ch;text-wrap:pretty}
+a{color:inherit;font-weight:800;text-underline-offset:5px;text-decoration-thickness:2px}
+a:hover{text-decoration-thickness:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #e07b30;outline-offset:4px;border-radius:6px}
+.en{width:min(1200px,100% - 40px);margin-inline:auto}
+.atla{position:fixed;left:12px;top:-60px;z-index:9;background:#fff;padding:12px 16px}.atla:focus{top:8px}
+
+/* Katmanlar: bölüm zeminleri < 3D tuval < yazılar < üst çubuk */
+#tuval{display:none}
+.uc #tuval{display:block;position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:1;pointer-events:none}
+section>.en,footer>.en{position:relative;z-index:2}
+
+/* Zemin bilerek tam opak değil: opak olunca Chromium 3D tuvalin alt kenarını kesiyor */
+header{position:sticky;top:0;z-index:5;background:rgb(246 248 244/.985)}
+.bar{height:var(--ust);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marka{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:1.15rem;letter-spacing:-.03em;min-height:44px}
+nav{display:flex;gap:4px}
+nav a{white-space:nowrap;padding:10px 14px;border-radius:40px;text-decoration:none;font-size:.98rem}
+nav a:hover{background:#e2eadf}
+nav a[aria-current]{background:var(--murekkep);color:#fff}
+
+.iki{display:grid;grid-template-columns:1.05fr 1fr;gap:24px 56px;align-items:center}
+.ben .en{min-height:calc(100svh - var(--ust));padding-block:32px 56px}
+.ben{scroll-margin-top:var(--ust)}
+.ben p{font-size:1.2rem;margin-top:24px;max-width:44ch}
+.sahne{min-height:min(66svh,600px);display:grid;place-items:center;align-self:stretch}
+.portre{width:min(76%,400px);height:auto;aspect-ratio:1;border-radius:50%;border:14px solid #d7f2db;transition:opacity .3s}
+.hazir .portre{opacity:0}
+
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+.dugme{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:50px;border:2px solid var(--murekkep);background:var(--murekkep);color:#fff;text-decoration:none;font-weight:800}
+.dugme:hover{background:#1d5a4b;border-color:#1d5a4b}
+.bos{background:transparent;color:var(--murekkep)}.bos:hover{background:#e2eadf;border-color:var(--murekkep)}
+.parlak{background:var(--cimen);border-color:var(--cimen);color:var(--murekkep)}.parlak:hover{background:#dbffa8;border-color:#dbffa8}
+
+.koyu{background:var(--murekkep);color:#fff}
+.koyu p{color:#cbdcd4}
+.ajans .en,.iletisim .en{min-height:100svh;padding-block:calc(var(--ust) + 32px) 64px}
+.ajans h2+p{margin-top:20px}
+.akis{margin-top:36px}
+.ipucu{font-size:1rem}
+#asamalar{display:flex;gap:8px;margin:14px 0 22px}
+#asamalar button{min-height:46px;padding:0 20px;border-radius:40px;border:2px solid #5d8479;background:transparent;font-weight:800}
+#asamalar button:hover{border-color:var(--cimen)}
+#asamalar [aria-pressed=true]{background:var(--cimen);border-color:var(--cimen);color:var(--murekkep)}
+.cikti{min-height:214px}
+.cikti p{margin:10px 0 14px}
+pre{font:500 .92rem/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--cimen);white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Projeler: sade düzen (3D yokken) */
+.isler{background:#ccebd6;transition:background-color .6s}
+.vitrin{padding-block:calc(var(--ust) + 24px) 72px}
+.kartlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px;margin-top:36px}
+article img{width:100%;height:auto;border-radius:12px;margin-bottom:20px}
+article img.tel{width:44%;display:block}
+article p{margin-top:12px}
+.baglar{display:flex;flex-wrap:wrap;gap:8px 24px;color:inherit!important}
+.baglar a{padding-block:8px}
+.secici{display:none}
+html:not(.uc) .sahne:empty{display:none}
+html:not(.uc) .ajans .iki,html:not(.uc) .iletisim .iki{grid-template-columns:1fr;min-height:0}
+
+/* Projeler: 3D vitrin */
+.uc .isler{height:430svh}
+.uc .isler[data-p="1"]{background:#dcdcff}.uc .isler[data-p="2"]{background:#ffdfc4}.uc .isler[data-p="3"]{background:#cbe6f3}
+.uc .pin{position:sticky;top:0;height:100svh;z-index:2;overflow:clip}
+.uc .vitrin{height:100%;padding-block:calc(var(--ust) + 40px) 40px;display:grid;grid-template:"baslik sahne" auto "kart sahne" 1fr "secici sahne" auto/minmax(0,.82fr) minmax(0,1.18fr);gap:0 48px}
+.uc .vitrin h2{grid-area:baslik;font-size:clamp(2rem,3.7vw,3.3rem)}
+.uc .vitrin .sahne{grid-area:sahne;min-height:0}
+.uc .kartlar{grid-area:kart;display:grid;grid-template-columns:1fr;margin:0;align-items:center}
+.uc article{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+.uc article.acik{visibility:visible;opacity:1;transition-delay:.18s}
+.uc article img{display:none}
+.uc article h3{font-size:clamp(1.7rem,2.6vw,2.3rem)}
+.uc .secici{grid-area:secici;display:flex;gap:6px}
+.secici button{min-height:46px;padding:0 14px;border:2px solid #102f2959;border-radius:40px;background:transparent;font-weight:800;font-size:.92rem;white-space:nowrap}
+.secici button:hover{border-color:var(--murekkep)}
+.secici [aria-pressed=true]{background:var(--murekkep);border-color:var(--murekkep);color:#fff}
+
+.python{background:#e1f6d3}
+.python .iki{align-items:start;padding-block:calc(var(--ust) + 48px) 88px;grid-template:"ic sahne" auto "dersler sahne" 1fr/1.05fr 1fr}
+.python .ic{grid-area:ic}.python .ic p{margin-top:20px}
+.python .sahne{grid-area:sahne;position:static;min-height:0;height:min(76svh,620px);align-self:center}
+.dersler{grid-area:dersler;margin-top:16px}
+html:not(.uc) .python .iki{grid-template:"ic" "dersler"/1fr}
+details{border-top:2px solid #a9c79b}details:last-child{border-bottom:2px solid #a9c79b}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:58px;font-size:1.2rem;font-weight:800;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';width:14px;height:14px;margin-right:4px;background:linear-gradient(currentColor 0 0) center/100% 3px no-repeat,linear-gradient(currentColor 0 0) center/3px 100% no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-bottom:8px}details b{color:var(--murekkep)}
+details a{display:inline-block;padding:6px 0 18px}
+
+.adres{display:inline-block;margin-top:28px;font-size:clamp(1.25rem,2.7vw,2rem);letter-spacing:-.02em;color:var(--cimen);overflow-wrap:anywhere}
+.iletisim .baglar{margin-top:44px}
+#durum{color:var(--cimen)}
+
+@media(max-width:860px){
+  .iki,.python .iki,.uc .vitrin{grid-template-columns:minmax(0,1fr)}
+  .iki{gap:20px}
+  .ben .en{align-content:start;grid-template-rows:auto 1fr;padding-block:20px 24px}
+  .ben p{font-size:1.06rem;margin-top:14px}
+  .dugmeler{margin-top:18px;gap:8px}
+  .dugme{min-height:48px;padding:0 18px;font-size:.98rem}
+  .sahne{min-height:290px}
+  .marka span{display:none}
+  nav{gap:0}nav a{padding:12px clamp(6px,2.4vw,12px);font-size:clamp(.82rem,3.6vw,.95rem)}
+  .ajans .en{padding-block:calc(var(--ust) + 28px) 40px}
+  .ajans .sahne{order:-1;min-height:230px}
+  .iletisim .sahne{order:-1;min-height:260px}
+  .akis{margin-top:24px}
+  .kartlar{grid-template-columns:minmax(0,1fr)}
+  .uc .vitrin{grid-template:"baslik" auto "sahne" 1fr "kart" auto "secici" auto/minmax(0,1fr);padding-block:calc(var(--ust) + 18px) 18px;gap:10px}
+  .uc .vitrin h2{font-size:1.75rem}
+  .uc article{align-self:start}
+  article p{margin-top:8px;font-size:1rem;line-height:1.5}
+  .uc .secici{display:grid;grid-template-columns:repeat(4,auto);gap:5px}
+  .secici button{padding:0 2px;font-size:.82rem}
+  .python .iki{grid-template:"ic" auto "sahne" auto "dersler" auto/minmax(0,1fr);padding-block:calc(var(--ust) + 28px) 56px}
+  .python .sahne{height:300px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
