@@ -4,123 +4,165 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ali Danış | Code With Ali</title>
-<meta name="claude:search" content="Ali Danış'ın kişisel yazılım sitesi. Kaydırdıkça 18 adet 3D klavye tuşu uçup yeni şekiller alıyor: portre çevresinde yörünge, klavye, dizüstü bilgisayar, basamaklar ve kod işareti. Ajans 61 örneği, dört uygulama ve beş ücretsiz Python projesi içeriyor. Koyu yeşil, fosforlu yeşil ve pastel renkli portföy sayfası.">
-<meta name="description" content="Kendi yapay zekâ ajanlarımı, mobil ve web uygulamalarımı geliştiriyorum. Projelerimi incele, beş ücretsiz projeyle Python öğren.">
+<meta name="description" content="18 çalışanım var, hiçbiri insan değil. 3D ofisimi gez, koddaki hatayı bul, oyunumu oyna, uygulamalarımı incele.">
 <link rel="canonical" href="https://alidanis61615.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="Code With Ali">
-<meta property="og:title" content="Ali Danış | Code With Ali">
-<meta property="og:description" content="Yapay zekâ ajanları, mobil ve web uygulamaları, beş ücretsiz Python projesi.">
+<meta property="og:title" content="18 çalışanım var. Hiçbiri insan değil.">
+<meta property="og:description" content="Ofisimi gez, koddaki hatayı bul, oyunumu oyna. Code With Ali.">
 <meta property="og:url" content="https://alidanis61615.github.io/">
 <meta property="og:image" content="https://alidanis61615.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f8f4">
+<meta name="theme-color" content="#10182a">
 <link rel="icon" href="mark.svg">
-<link rel="preload" href="manrope-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=2">
 <script>
-/* 3D yalnızca WebGL varsa ve ziyaretçi hareketi azaltmadıysa açılır; yoksa sade düzen kalır. */
-(function(){try{var c=document.createElement('canvas');
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&c.getContext('webgl2'))document.documentElement.classList.add('uc')}catch(e){}})();
+/* Gökyüzü İstanbul saatine göre: gündüz, akşamüstü, gece */
+(function(){var h=12;try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':');h=p[0]%24+p[1]/60}catch(e){}
+window.SAAT=h;document.documentElement.dataset.isik=h>=7.5&&h<17?'gun':(h>=6&&h<7.5)||(h>=17&&h<18.6)?'aksam':'gece'})();
 </script>
 </head>
 <body>
-<a class="atla" href="#ajans">İçeriğe geç</a>
+<a class="atla" href="#hata">İçeriğe geç</a>
+
 <header>
-  <div class="en bar">
-    <a class="marka" href="#ben" aria-label="Code With Ali, başa dön"><img src="mark.svg" width="36" height="36" alt=""><span>Code With Ali</span></a>
-    <nav aria-label="Bölümler"><a href="#ajans">Ajans 61</a><a href="#isler">Projeler</a><a href="#python">Python</a><a href="#iletisim">İletişim</a></nav>
-  </div>
+  <a class="marka" href="#ofis" aria-label="Code With Ali, başa dön"><img src="mark.svg" width="34" height="34" alt=""><span>Code With Ali</span></a>
+  <nav id="menu" aria-label="Bölümler"><a href="#ofis">Ofis</a><a href="#hata">Hatayı bul</a><a href="#doyakal">Doyakal</a><a href="#oyun">Oyun</a><a href="#uygulamalar">Uygulamalar</a><a href="#python">Python</a></nav>
+  <a class="yaz" href="#iletisim">Bana yaz</a>
+  <button type="button" id="menudugme" aria-expanded="false" aria-controls="menu" aria-label="Menü"><i></i><i></i></button>
 </header>
-<canvas id="tuval" aria-hidden="true"></canvas>
 
 <main>
-<section id="ben" class="ben">
-  <div class="en iki">
-    <div class="ic">
-      <h1>Selam, ben<br>Ali Danış.</h1>
-      <p>Kendi yapay zekâ ekibimi kodladım. Şimdi 18 ajanın birlikte nasıl çalıştığını deniyor, öğrendiklerimi Code With Ali’de paylaşıyorum.</p>
-      <div class="dugmeler"><a class="dugme" href="#ajans">Ajans 61’i gör</a><a class="dugme bos" href="#python">5 ücretsiz Python projesi</a></div>
+<section id="ofis">
+  <div class="soz">
+    <h1>18 çalışanım var. Hiçbiri insan değil.</h1>
+    <p>Ben Ali. Kendi yapay zekâ ofisimi kodladım, adı Ajans 61. Onlar hazırlar, ben test eder, son kararı veririm.</p>
+  </div>
+  <div id="sahne">
+    <picture><source media="(max-width:860px)" srcset="ofis-dikey.webp"><img src="ofis-yatay.webp" alt="Ajans 61 ofisi: masalarında çalışan 18 karakter, arkada Ali'nin masası ve pencerede Boğaz"></picture>
+  </div>
+  <div id="kart" aria-live="polite">
+    <p id="kartipucu"><b>Birine dokun,</b> ne iş yaptığını anlatsın.</p>
+    <div id="kartkisi" hidden><h2 id="kisiad"></h2><p id="kisigorev"></p><p id="kisisoz"></p></div>
+    <div class="kartalt"><button type="button" id="sonraki">Biriyle tanış</button><button type="button" id="geri" hidden>Ofise dön</button></div>
+  </div>
+  <div id="ekip" role="group" aria-label="Ofisteki 18 ajan"></div>
+</section>
+
+<section id="hata">
+  <div class="en">
+    <div class="bas">
+      <h2>Kod çalışıyor.<br>Peki doğru mu?</h2>
+      <p>Üç kod da hatasız çalışıyor ama yanlış sonuç veriyor. Hatalı satıra dokun, kaç saniyede bulduğunu gör.</p>
     </div>
-    <div class="sahne" data-sahne="yorunge"><img class="portre" src="ali.jpg" alt="Ali Danış" width="460" height="460" fetchpriority="high"></div>
+    <div class="editor">
+      <div class="ust"><span id="dosya"></span><span id="sure" aria-label="Geçen süre">0 sn</span></div>
+      <div id="satirlar" role="group" aria-label="Kod satırları"></div>
+      <dl class="sonuc"><div><dt>Beklenen</dt><dd id="beklenen"></dd></div><div class="kotu"><dt>Çıkan</dt><dd id="cikan"></dd></div></dl>
+      <div class="cevap" role="status"><p id="yorum">Hangi satır yanlış?</p><button type="button" id="ilerle" hidden>Sıradaki kod</button></div>
+    </div>
+    <ol id="turlar" aria-label="Turlar"><li>Sepet</li><li>İndirim</li><li>Not</li></ol>
+    <p class="video"><a href="https://www.instagram.com/thecodewithali_/reel/DhLcX32HDFZ/">Bu konunun videosunu izle</a></p>
   </div>
 </section>
 
-<section id="ajans" class="koyu ajans">
-  <div class="en iki">
-    <div class="ic">
-      <h2>Ajans 61</h2>
-      <p>Bir video fikrini çekim planına çevirmek için aynı işi tekrar tekrar yapıyordum. Ben de araştırmayı, senaryoyu ve kontrolü ayrı ajanlara verdim. Son kararı ben veriyorum.</p>
-      <div class="akis">
-        <p class="ipucu" id="akisadi">Üç ajan aynı Python dersi üzerinde çalışıyor. Bir aşama seç:</p>
-        <div id="asamalar" role="group" aria-labelledby="akisadi"><button type="button" aria-pressed="true">Fikir</button><button type="button" aria-pressed="false">Senaryo</button><button type="button" aria-pressed="false">Kontrol</button></div>
-        <div class="cikti" aria-live="polite">
-          <h3 id="kim">Fikriye planlıyor</h3>
-          <p id="ne">Bir öğrenci aynı dersi iki kez ekledi. Videoya şu soruyla başlayalım: “Listenin sırasını bozmadan tekrarı nasıl sileriz?”</p>
-          <pre id="kod">dersler = ["Python", "SQL", "Python"]</pre>
-        </div>
-      </div>
+<section id="doyakal">
+  <div class="en">
+    <div class="anlat">
+      <h2>Sona kalan Doyakal’ır.</h2>
+      <p class="buyuk">Aylarca uğraştığım uygulamanın adı başkasınınmış. Ben de adı, logoyu ve tasarımı baştan yaptım.</p>
+      <ol class="adim">
+        <li><b>Akşam olur</b>Fırında, kafede, lokantada taze yemek elde kalır.</li>
+        <li><b>Fiyatı iner</b>Beğendiğin paketi seçersin ya da bütçeni söyler, şansına bırakırsın.</li>
+        <li><b>Gidip alırsın</b>Yemek çöpe gitmez, cebin de rahat eder.</li>
+      </ol>
+      <p class="durum">Uygulama geliştirme aşamasında, henüz yayında değil.</p>
+      <div class="dugmeler"><a class="dugme" href="#iletisim" data-konu="isletme">İşletmem var, haber ver</a><a class="cizgi" href="https://www.instagram.com/thecodewithali_/reel/DhVliLdSnK9/">İsim hikâyesini izle</a></div>
     </div>
-    <div class="sahne" data-sahne="klavye"></div>
-  </div>
-</section>
-
-<section id="isler" class="isler" data-p="0">
-  <div class="pin">
-    <div class="en vitrin">
-      <h2>Geliştirdiğim uygulamalar</h2>
-      <div class="sahne" data-sahne="cihaz"></div>
-      <div class="kartlar">
-        <article class="acik"><img loading="lazy" src="paket.webp" width="1280" height="800" alt="PaketKap’ta yakındaki sürpriz paketlerin listelendiği ekran">
-          <h3>PaketKap</h3><p>İşletmelerin gün sonunda elinde kalan ürünleri sürpriz paketlere dönüştürebildiği bir web prototipi. React ve TypeScript ile yazdım.</p>
-          <p class="baglar"><a href="https://ng10uflvcwdva.space.mcode.io/">Demoyu dene</a><a href="https://github.com/alidanis61615/PaketKap">Kodu incele</a></p></article>
-        <article><img loading="lazy" class="tel" src="task.webp" width="648" height="1320" alt="TaskFlow görev özeti ve görev listesi ekranı">
-          <h3>TaskFlow</h3><p>İnternetsiz çalışan bir görev yöneticisi. Arayüzü Flutter ile kurdum, görevleri cihazda SQLite ile sakladım.</p>
-          <p class="baglar"><a href="https://github.com/alidanis61615/TaskFlow/releases/latest">Android sürümü</a><a href="https://github.com/alidanis61615/TaskFlow">Kodu incele</a></p></article>
-        <article><img loading="lazy" class="tel" src="kalori.webp" width="648" height="1320" alt="Kalori Takip günlük enerji ve makro özeti ekranı">
-          <h3>Kalori Takip</h3><p>Öğünleri kaydedip günün beslenme dağılımını tek ekranda gösteren Flutter uygulaması. Üniversitede ekip projesi olarak başladı.</p>
-          <p class="baglar"><a href="https://github.com/alidanis61615/Kalori-Takip/releases/latest">Android sürümü</a><a href="https://github.com/alidanis61615/Kalori-Takip">Kodu incele</a></p></article>
-        <article><img loading="lazy" src="oku.webp" width="1280" height="800" alt="OkuTrack haftalık okuma grafiği ve günlük hedef ekranı">
-          <h3>OkuTrack</h3><p>Öğrencilerin okuma hedeflerini, kitap kayıtlarını ve zaman içindeki gelişimini izlemeye yarayan web uygulaması.</p>
-          <p class="baglar"><a href="https://alidanis61615.github.io/Ogrenci-Okuma-Takip-Sistemi-/">Uygulamayı aç</a><a href="https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-">Kodu incele</a></p></article>
-      </div>
-      <div class="secici" role="group" aria-label="Proje seç"><button type="button" aria-pressed="true">PaketKap</button><button type="button" aria-pressed="false">TaskFlow</button><button type="button" aria-pressed="false">Kalori Takip</button><button type="button" aria-pressed="false">OkuTrack</button></div>
+    <div class="tabak">
+      <button type="button" id="isir" aria-label="Doyakal logosundan bir lokma ısır">
+        <svg viewBox="8 6 88 88" aria-hidden="true"><defs><mask id="lokma"><rect x="0" y="0" width="110" height="110" fill="#fff"/><g id="lokmalar" fill="#000"></g></mask></defs>
+        <g mask="url(#lokma)"><path fill="#221A14" d="M25 14H48A36 36 0 0 1 48 86H25A5 5 0 0 1 20 81V19A5 5 0 0 1 25 14Z"/><path id="agiz" fill="#FFF7E8" d="M33 52H66A2 2 0 0 1 68 54.2A18.6 18.6 0 0 1 31 54.2A2 2 0 0 1 33 52Z"/></g></svg>
+        <span id="isirsoz">Isır</span>
+      </button>
+      <img class="telefon" src="doyakal.webp" width="585" height="1266" loading="lazy" alt="Doyakal ana ekranı: Kadıköy’de yakındaki indirimli paketler, örnek verilerle">
     </div>
   </div>
 </section>
 
-<section id="python" class="python">
-  <div class="en iki">
-    <div class="ic">
-      <h2>Python’a 5 projeyle başla</h2>
-      <p>7 sayfalık rehberi aç, kodları indir ve sırayla çalıştır. Her projenin sonunda kendi başına yapacağın bir görev var. Hepsi ücretsiz.</p>
-      <div class="dugmeler"><a class="dugme" href="rehber.pdf">PDF rehberini aç</a><a class="dugme bos" href="https://github.com/alidanis61615/code-with-ali-python-5-proje/archive/refs/heads/main.zip">Kodları ZIP indir</a></div>
+<section id="oyun">
+  <div class="en">
+    <div class="anlat">
+      <h2>Rüzgâr Postası</h2>
+      <p class="buyuk">Bir takipçim kuş oyunu istedi, Python’la yaptım. Bu da tarayıcıda oynanan hâli.</p>
+      <p>45 saniyen ve üç canın var. Mektupları topla, fırtınadan kaç. Rüzgâr bir sağa bir sola iter, alışınca kolay.</p>
+      <p class="rekor">En iyi skorun: <b id="rekor">0</b> mektup</p>
+      <p><a class="cizgi" href="https://www.instagram.com/thecodewithali_/reel/DhQmCDNAl3U/">Kodun nasıl çalıştığını izle</a></p>
     </div>
-    <div class="sahne" data-sahne="basamak"></div>
-    <div class="dersler" id="dersler">
-      <details name="ders"><summary>Hesap makinesi</summary><p>Dört işlemi yapar, sıfıra bölmeyi ve hatalı girişi yakalar. Değişkenleri ve koşulları öğrenirsin.</p><p><b>Senin görevin:</b> Üs alma işlemini ekle.</p><a href="https://github.com/alidanis61615/code-with-ali-python-5-proje/blob/main/01_hesap_makinesi.py">Python dosyasını aç</a></details>
-      <details name="ders"><summary>Sayı tahmini</summary><p>Bilgisayar 1 ile 100 arasında bir sayı tutar, her tahminde ipucu verir. Döngüleri öğrenirsin.</p><p><b>Senin görevin:</b> En fazla 7 geçerli tahmin hakkı ver.</p><a href="https://github.com/alidanis61615/code-with-ali-python-5-proje/blob/main/02_sayi_tahmin.py">Python dosyasını aç</a></details>
-      <details name="ders"><summary>Görev takibi</summary><p>Görev ekler, tamamlar ve siler. Kayıtlar program kapanınca kaybolmaz. Listeleri ve JSON’u öğrenirsin.</p><p><b>Senin görevin:</b> Görevlere öncelik alanı ekle.</p><a href="https://github.com/alidanis61615/code-with-ali-python-5-proje/blob/main/03_gorev_takip.py">Python dosyasını aç</a></details>
-      <details name="ders"><summary>Hava durumu</summary><p>Örnek bir JSON dosyasından şehir bulur. Canlı veri kullanmaz, internet gerektirmez.</p><p><b>Senin görevin:</b> Canlı bir hava durumu API’si bağla.</p><a href="https://github.com/alidanis61615/code-with-ali-python-5-proje/blob/main/04_hava_durumu.py">Python dosyasını aç</a></details>
-      <details name="ders"><summary>Su takibi</summary><p>İçtiğin suyu tarihe göre toplar ve geçmişi listeler. Tarih ve sözlük kullanmayı öğrenirsin.</p><p><b>Senin görevin:</b> Geçmiş kayıtlardan basit bir grafik çiz.</p><a href="https://github.com/alidanis61615/code-with-ali-python-5-proje/blob/main/05_su_takip.py">Python dosyasını aç</a></details>
+    <div class="makine">
+      <canvas id="tuval" width="720" height="1080" role="img" aria-label="Rüzgâr Postası oyun alanı"></canvas>
+      <div id="perde"><h3 id="perdebas">Hazır mısın?</h3><p id="perdeyazi">Parmağını sağa sola kaydır. Bilgisayarda ok tuşları.</p><button type="button" id="oyna">Oyna</button><button type="button" id="paylas" hidden>Arkadaşına meydan oku</button><span id="paylasdurum" role="status"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="uygulamalar">
+  <div class="en">
+    <h2>Yaptığım uygulamalar</h2>
+    <article class="task">
+      <div class="yazi"><h3>TaskFlow</h3><p>İnternetsiz çalışan görev yöneticisi. Haftalık planı ve odak sayacı var, kayıtlar telefonunda kalır.</p><p class="teknik">Flutter, Dart, SQLite</p><p class="baglar"><a href="https://github.com/alidanis61615/TaskFlow/releases/latest">Android sürümünü indir</a><a href="https://github.com/alidanis61615/TaskFlow">Kodu gör</a><a href="https://www.instagram.com/thecodewithali_/reel/DhN9uSFhI23/">Videosu</a></p></div>
+      <div class="ekranlar"><img src="task-1.webp" width="540" height="1200" loading="lazy" alt="TaskFlow görev listesi"><img src="task-2.webp" width="540" height="1200" loading="lazy" alt="TaskFlow odak modu, 15 dakikalık sayaç"></div>
+    </article>
+    <article class="kalori">
+      <div class="yazi"><h3>Kalori Takip</h3><p>Öğünlerini yazarsın, günün beslenme özetini tek ekranda görürsün. Üniversitede ekip projesi olarak başladı.</p><p class="teknik">Flutter, Dart, SQLite</p><p class="baglar"><a href="https://github.com/alidanis61615/Kalori-Takip/releases/latest">Android sürümünü indir</a><a href="https://github.com/alidanis61615/Kalori-Takip">Kodu gör</a><a href="https://www.instagram.com/thecodewithali_/reel/DhTAe_7j4hM/">Videosu</a></p></div>
+      <div class="ekranlar"><img src="kalori-1.webp" width="540" height="1200" loading="lazy" alt="Kalori Takip gün özeti"><img src="kalori-2.webp" width="540" height="1200" loading="lazy" alt="Kalori Takip haftalık grafiği"></div>
+    </article>
+    <article class="oku">
+      <div class="yazi"><h3>OkuTrack</h3><p>Öğretmenler için okuma takibi. Kim ne kadar okudu, hedefe ne kaldı, hepsi grafikte. Hemen tarayıcıda açılır.</p><p class="teknik">HTML, CSS, JavaScript</p><p class="baglar"><a href="https://alidanis61615.github.io/Ogrenci-Okuma-Takip-Sistemi-/">Uygulamayı aç</a><a href="https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-">Kodu gör</a></p></div>
+      <div class="ekranlar"><img src="oku-1.webp" width="540" height="1169" loading="lazy" alt="OkuTrack genel bakış ekranı"><img src="oku-2.webp" width="540" height="1169" loading="lazy" alt="OkuTrack okuma grafiği ve günlük hedef"></div>
+    </article>
+  </div>
+</section>
+
+<section id="python">
+  <div class="en">
+    <div class="bas">
+      <h2>Sıfırdan başlıyorsan buradan başla</h2>
+      <p>Beş küçük Python projesi. Videosunu izle, kodunu aç, sonundaki görevi kendin yap. Hepsi ücretsiz.</p>
+      <div class="dugmeler"><a class="dugme" href="rehber.pdf">PDF rehberi aç</a><a class="cizgi" href="https://github.com/alidanis61615/code-with-ali-python-5-proje/archive/refs/heads/main.zip">Kodları indir (ZIP)</a></div>
+    </div>
+    <div id="dersler">
+      <details name="ders" open><summary>Hesap makinesi</summary><p>Dört işlemi yapar, sıfıra bölmeyi yakalar. Değişkenleri ve koşulları öğrenirsin.</p><p><b>Görevin:</b> Üs alma işlemini ekle.</p><p class="baglar"><a href="https://www.instagram.com/thecodewithali_/reel/DhIMFAcI2qd/">Videosu</a><a href="https://github.com/alidanis61615/code-with-ali-python-5-proje/blob/main/01_hesap_makinesi.py">Kodu</a></p></details>
+      <details name="ders"><summary>Sayı tahmini</summary><p>Bilgisayar 1 ile 100 arasında sayı tutar, sen bulursun. Döngüleri öğrenirsin.</p><p><b>Görevin:</b> En fazla 7 tahmin hakkı ver.</p><p class="baglar"><a href="https://www.instagram.com/thecodewithali_/reel/DhKvvLHhdUt/">Videosu</a><a href="https://github.com/alidanis61615/code-with-ali-python-5-proje/blob/main/02_sayi_tahmin.py">Kodu</a></p></details>
+      <details name="ders"><summary>Görev takibi</summary><p>Program kapanınca görevler silinmez. Listeleri ve JSON’u öğrenirsin.</p><p><b>Görevin:</b> Görevlere öncelik alanı ekle.</p><p class="baglar"><a href="https://www.instagram.com/thecodewithali_/reel/DhN_Z4DxJwL/">Videosu</a><a href="https://github.com/alidanis61615/code-with-ali-python-5-proje/blob/main/03_gorev_takip.py">Kodu</a></p></details>
+      <details name="ders"><summary>Hava durumu</summary><p>Örnek bir dosyadan şehir bulur, internet istemez. Veri okumayı öğrenirsin.</p><p><b>Görevin:</b> Canlı bir hava durumu servisi bağla.</p><p class="baglar"><a href="https://www.instagram.com/thecodewithali_/reel/DhQA2TdByh2/">Videosu</a><a href="https://github.com/alidanis61615/code-with-ali-python-5-proje/blob/main/04_hava_durumu.py">Kodu</a></p></details>
+      <details name="ders"><summary>Su takibi</summary><p>İçtiğin suyu güne göre toplar, geçmişi listeler. Tarih ve sözlük kullanmayı öğrenirsin.</p><p><b>Görevin:</b> Geçmişten basit bir grafik çiz.</p><p class="baglar"><a href="https://www.instagram.com/thecodewithali_/reel/DhQfK0JsqKO/">Videosu</a><a href="https://github.com/alidanis61615/code-with-ali-python-5-proje/blob/main/05_su_takip.py">Kodu</a></p></details>
     </div>
   </div>
 </section>
 </main>
 
-<footer id="iletisim" class="koyu iletisim">
-  <div class="en iki">
-    <div class="ic">
-      <h2>Bir fikrin mi var?</h2>
-      <a class="adres" href="mailto:alidanis61615@gmail.com">alidanis61615@gmail.com</a>
-      <div class="dugmeler"><button type="button" class="dugme parlak" id="kopyala">Adresi kopyala</button><span id="durum" role="status"></span></div>
-      <p class="baglar"><a href="https://www.instagram.com/thecodewithali_/">Instagram</a><a href="https://github.com/alidanis61615">GitHub</a><a href="https://www.linkedin.com/in/alidanis61615/">LinkedIn</a></p>
+<footer id="iletisim">
+  <div class="en">
+    <div class="ben"><img src="ali.jpg" width="460" height="460" loading="lazy" alt="Ali Danış">
+      <p>Ali Danış, İstanbul. Trakya Üniversitesi Mobil Teknolojileri mezunuyum. Flutter ve web uygulamaları geliştiriyor, öğrendiklerimi Code With Ali’de anlatıyorum.</p></div>
+    <div class="form">
+      <h2>Birlikte ne yapalım?</h2>
+      <div id="konular" role="group" aria-label="Konu seç"><button type="button" data-konu="fikir" aria-pressed="true">Uygulama fikrim var</button><button type="button" data-konu="marka" aria-pressed="false">İçerik iş birliği</button><button type="button" data-konu="is" aria-pressed="false">İş teklifim var</button><button type="button" data-konu="isletme" aria-pressed="false">İşletmem Doyakal’da olsun</button><button type="button" data-konu="selam" aria-pressed="false">Sadece selam</button></div>
+      <label for="mesaj">Mesajın hazır, istediğin gibi değiştir</label>
+      <textarea id="mesaj" rows="5"></textarea>
+      <div class="dugmeler"><a class="dugme" id="gonder" href="mailto:alidanis61615@gmail.com">E-postayla gönder</a><button type="button" class="dugme ikinci" id="dm">Kopyala, Instagram’da yaz</button></div>
+      <p id="durum" role="status"></p>
+      <p class="adres">alidanis61615@gmail.com</p>
     </div>
-    <div class="sahne" data-sahne="kod"></div>
+    <p class="son"><a href="https://www.instagram.com/thecodewithali_/">Instagram</a><a href="https://github.com/alidanis61615">GitHub</a><a href="https://www.linkedin.com/in/alidanis61615/">LinkedIn</a><a href="https://www.facebook.com/share/1CZK46ZBf2/">Facebook</a></p>
   </div>
 </footer>
 <script src="app.js?v=2"></script>
-<script type="module" src="sahne.js" onerror="document.documentElement.classList.remove('uc')"></script>
+<script src="oyun.js?v=2"></script>
+<script type="module" src="giris.js?v=2"></script>
 </body>
 </html>
